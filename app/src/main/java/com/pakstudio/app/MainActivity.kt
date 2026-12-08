@@ -234,3 +234,5 @@ private fun formatSize(size: Long): String = when {
     size >= 1024 -> String.format(Locale.US, "%.1f KB", size / 1024.0)
     else -> "$size B"
 }
+
+// Build pipeline fix: Android SDK package setup is handled by GitHub Actions.
