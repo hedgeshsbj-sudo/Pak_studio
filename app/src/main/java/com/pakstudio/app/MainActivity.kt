@@ -211,8 +211,9 @@ private fun InfoLine(label: String, value: String) {
 
 private fun findPakMagic(data: ByteArray): List<Int> {
     val magic = byteArrayOf(0xE1.toByte(), 0x12, 0x6F, 0x5A)
+    if (data.size < magic.size) return emptyList()
     val found = mutableListOf<Int>()
-    for (i in 0..(data.size - magic.size).coerceAtLeast(-1)) {
+    for (i in 0..(data.size - magic.size)) {
         if (magic.indices.all { data[i + it] == magic[it] }) found += i
     }
     return found
