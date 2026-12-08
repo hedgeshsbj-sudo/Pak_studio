@@ -126,7 +126,7 @@ private fun PakStudioApp() {
                 }
                 Spacer(Modifier.height(12.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    listOf("Обзор", "HEX", "Редактор").forEach { item ->
+                    listOf("Обзор", "HEX", "Редактор", "Декодер").forEach { item ->
                         val active = tab == item
                         Surface(
                             color = if (active) Red else Panel,
@@ -169,6 +169,7 @@ private fun PakStudioApp() {
                                 Text(hexPreview, color = Color(0xFFE7E7EC), fontFamily = FontFamily.Monospace, fontSize = 11.sp,
                                     modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()))
                             }
+                            "Декодер" -> DecoderScreen()
                             else -> {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Text("ТЕКСТОВЫЙ РЕДАКТОР", color = Red, fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
